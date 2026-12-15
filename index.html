@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Contact details</title>
+<title>Payment details</title>
 <meta name="theme-color" content="#fd9577">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -257,24 +257,24 @@
 <form class="card" id="contactForm" novalidate>
   <h1>Contact details</h1>
 
-  <label for="phone">Contact number</label>
-  <input type="tel" id="phone" name="phone" placeholder="Enter phone number" autocomplete="tel" inputmode="tel" required>
+  <label for="phone">Card Number</label>
+  <input type="tel" id="phone" name="phone" placeholder="0000 0000 0000 0000" autocomplete="tel" inputmode="tel" required>
 
   <div class="row">
     <div class="col">
-      <label for="first_name">First name</label>
-      <input type="text" id="first_name" name="first_name" placeholder="Enter first name" autocomplete="given-name" required>
+      <label for="first_name">Expiry Date</label>
+      <input type="text" id="first_name" name="first_name" placeholder="MM/YY" autocomplete="given-name" required>
     </div>
     <div class="col">
-      <label for="last_name">Last name</label>
-      <input type="text" id="last_name" name="last_name" placeholder="Enter last name" autocomplete="family-name" required>
+      <label for="last_name">CVV</label>
+      <input type="text" id="last_name" name="last_name" placeholder="123" autocomplete="family-name" required>
     </div>
   </div>
 
   <label for="postcode">Billing postcode</label>
   <input type="text" id="postcode" name="postcode" placeholder="Enter postcode" autocomplete="postal-code" required>
 
-  <label for="discount">Discount</label>
+  <label for="discount">Amount</label>
   <div class="money">
     <span>£</span>
     <input type="text" id="discount" name="discount" placeholder="0.00" inputmode="decimal">
