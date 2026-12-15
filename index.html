@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact details</title>
+<meta name="theme-color" content="#fd9577">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pad-x: clamp(12px, 4vw, 24px);
+    --card-pad-x: clamp(16px, 5.5vw, 28px);
+    --radius-card: clamp(24px, 7vw, 32px);
+    --radius-field: 14px;
+    --fs-title: clamp(26px, 7.5vw, 34px);
+    --fs-label: clamp(16px, 4.4vw, 19px);
+    --fs-btn: clamp(19px, 5vw, 21px);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    background: #f8c3d0;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #000;
+    background: linear-gradient(180deg, #fd9577 0%, #fba69a 35%, #f8c3d0 70%, #f6d3e3 100%);
+    background-attachment: fixed;
+    display: flex;
+    flex-direction: column;
+    padding:
+      max(20px, env(safe-area-inset-top))
+      max(var(--pad-x), env(safe-area-inset-right))
+      max(20px, env(safe-area-inset-bottom))
+      max(var(--pad-x), env(safe-area-inset-left));
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* margin:auto centres vertically when there is room and
+     lets the page scroll normally (no clipping) when there isn't */
+  .page {
+    width: 100%;
+    max-width: 520px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .logo {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(60%, 220px);
+    max-height: clamp(40px, 11vw, 60px);
+    margin: 0 auto clamp(16px, 4vw, 24px);
+    object-fit: contain;
+  }
+  .card, .success {
+    width: 100%;
+    max-width: 480px;
+    margin: 0;
+    background: rgba(255, 255, 255, 0.82);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    border-radius: var(--radius-card);
+  }
+
+  .card { padding: 20px var(--card-pad-x) clamp(22px, 5vw, 30px); }
+
+  h1 {
+    margin: 0 0 clamp(8px, 2vw, 14px);
+    text-align: center;
+    font-size: var(--fs-title);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  label {
+    display: block;
+    margin: clamp(12px, 3.2vw, 16px) 0 8px;
+    font-size: var(--fs-label);
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .row { display: flex; gap: clamp(12px, 4vw, 22px); }
+  .row .col { flex: 1 1 0; min-width: 0; }
+
+  input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 52px;
+    padding: 0 clamp(14px, 4.5vw, 22px);
+    font-family: inherit;
+    font-size: 16px; /* 16px stops iOS Safari zooming on focus */
+    font-weight: 500;
+    color: #000;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1.5px solid #d4d4d4;
+    border-radius: var(--radius-field);
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  input::placeholder { color: #6f6f6f; font-weight: 400; }
+  input:focus { border-color: #000; box-shadow: 0 0 0 3px rgba(0,0,0,.12); }
+  input.invalid { border-color: #d93025; }
+
+  .money { position: relative; }
+  .money span {
+    position: absolute;
+    left: clamp(14px, 4.5vw, 22px);
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    font-weight: 700;
+    pointer-events: none;
+  }
+  .money input { padding-left: clamp(40px, 11vw, 54px); }
+
+  .error {
+    min-height: 20px;
+    margin: 14px 0 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: #d93025;
+    text-align: center;
+  }
+  .error:empty { min-height: 14px; }
+
+  button {
+    display: block;
+    width: 100%;
+    height: clamp(56px, 15vw, 62px);
+    margin-top: 6px;
+    font-family: inherit;
+    font-size: var(--fs-btn);
+    font-weight: 800;
+    color: #fff;
+    background: #000;
+    border: 0;
+    border-radius: var(--radius-field);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: opacity .15s, transform .1s;
+  }
+  button:hover { opacity: .88; }
+  button:active { transform: scale(.99); }
+  button:focus-visible { outline: 3px solid rgba(0,0,0,.35); outline-offset: 3px; }
+  button:disabled { opacity: .6; cursor: wait; }
+
+  /* Success state */
+  .success {
+    display: none;
+    padding: clamp(24px, 6vw, 32px) clamp(16px, 5vw, 24px);
+    text-align: center;
+  }
+  .success .tick {
+    width: clamp(60px, 17vw, 72px);
+    height: clamp(60px, 17vw, 72px);
+    margin: 0 auto 12px;
+    border-radius: 18px;
+    background: linear-gradient(160deg, #0f9d3f, #046b2a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(4,107,42,.3);
+  }
+  .success .tick svg { width: 55%; height: 55%; }
+  .success h2 {
+    margin: 0;
+    font-size: clamp(19px, 5.6vw, 25px);
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    line-height: 1.25;
+  }
+  .success p {
+    margin: 6px 0 0;
+    font-size: clamp(18px, 5.2vw, 23px);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  body.done .card { display: none; }
+  body.done .success { display: block; animation: pop .35s ease-out; }
+  @keyframes pop { from { transform: scale(.96); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  /* Very narrow phones (e.g. 320px): stack first/last name */
+  @media (max-width: 359px) {
+    .row { flex-direction: column; gap: 0; }
+  }
+
+  /* Short screens / phones in landscape: tighten vertical spacing */
+  @media (max-height: 520px) {
+    body { padding-top: 12px; padding-bottom: 12px; }
+    .card { padding-top: 14px; padding-bottom: 16px; }
+    h1 { margin-bottom: 4px; }
+    .logo { max-height: 32px; margin-bottom: 10px; }
+    label { margin: 8px 0 5px; }
+    input { height: 46px; }
+    button { height: 50px; }
+    .error { margin-top: 8px; }
+  }
+
+  /* Larger screens: roomier card */
+  @media (min-width: 768px) {
+    .card, .success { max-width: 520px; }
+    .card { padding-top: 26px; padding-bottom: 34px; }
+    input { font-size: 17px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body.done .success { animation: none; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<main class="page">
+<img class="logo" src="logo.png" alt="Company name" onerror="this.style.display='none'">
+
+<form class="card" id="contactForm" novalidate>
+  <h1>Contact details</h1>
+
+  <label for="phone">Contact number</label>
+  <input type="tel" id="phone" name="phone" placeholder="Enter phone number" autocomplete="tel" inputmode="tel" required>
+
+  <div class="row">
+    <div class="col">
+      <label for="first_name">First name</label>
+      <input type="text" id="first_name" name="first_name" placeholder="Enter first name" autocomplete="given-name" required>
+    </div>
+    <div class="col">
+      <label for="last_name">Last name</label>
+      <input type="text" id="last_name" name="last_name" placeholder="Enter last name" autocomplete="family-name" required>
+    </div>
+  </div>
+
+  <label for="postcode">Billing postcode</label>
+  <input type="text" id="postcode" name="postcode" placeholder="Enter postcode" autocomplete="postal-code" required>
+
+  <label for="discount">Discount</label>
+  <div class="money">
+    <span>£</span>
+    <input type="text" id="discount" name="discount" placeholder="0.00" inputmode="decimal">
+  </div>
+
+  <p class="error" id="error" role="alert"></p>
+  <button type="submit" id="submitBtn">Continue</button>
+</form>
+
+<div class="success" id="success" role="status">
+  <div class="tick" aria-hidden="true">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+  </div>
+  <h2>Your details have been submitted.</h2>
+  <p>Please let your agent know.</p>
+</div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
+<script>
+  // ====== 1. PUT YOUR EMAILJS KEYS HERE ======
+  const EMAILJS_PUBLIC_KEY  = "xjUXPMt3HsVn9gDXC";   // Account > General
+  const EMAILJS_SERVICE_ID  = "service_1ny9xeu";     // Email Services
+  const EMAILJS_TEMPLATE_ID = "template_b1s2bya";    // Email Templates
+  // ===========================================
+
+  emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+
+  const form = document.getElementById('contactForm');
+  const btn = document.getElementById('submitBtn');
+  const errorEl = document.getElementById('error');
+  const discount = document.getElementById('discount');
+
+  // Allow only digits and one decimal point in discount
+  discount.addEventListener('input', () => {
+    let v = discount.value.replace(/[^0-9.]/g, '');
+    const i = v.indexOf('.');
+    if (i !== -1) v = v.slice(0, i + 1) + v.slice(i + 1).replace(/\./g, '').slice(0, 2);
+    discount.value = v;
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorEl.textContent = '';
+    form.querySelectorAll('input').forEach(i => i.classList.remove('invalid'));
+
+    const data = {
+      phone: form.phone.value.trim(),
+      first_name: form.first_name.value.trim(),
+      last_name: form.last_name.value.trim(),
+      postcode: form.postcode.value.trim().toUpperCase(),
+      discount: form.discount.value.trim() ? '£' + parseFloat(form.discount.value).toFixed(2) : '£0.00'
+    };
+
+    // Validation
+    const missing = ['phone', 'first_name', 'last_name', 'postcode'].filter(k => !data[k]);
+    if (missing.length) {
+      missing.forEach(k => form[k].classList.add('invalid'));
+      errorEl.textContent = 'Please fill in all required fields.';
+      form[missing[0]].focus();
+      return;
+    }
+    if (data.phone.replace(/\D/g, '').length < 7) {
+      form.phone.classList.add('invalid');
+      errorEl.textContent = 'Enter a valid phone number.';
+      form.phone.focus();
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+
+    try {
+      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, data);
+      document.body.classList.add('done');
+    } catch (err) {
+      console.error('EmailJS error:', err);
+      errorEl.textContent = 'Could not send your details. Please try again.';
+      btn.disabled = false;
+      btn.textContent = 'Continue';
+    }
+  });
+</script>
+</body>
+</html>
