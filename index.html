@@ -26,9 +26,6 @@
     min-height: 100%;
     color-scheme: light;
     background-color: #fd9577;
-    background-image: linear-gradient(180deg, #fd9577 0%, #fba69a 35%, #f8c3d0 70%, #f6d3e3 100%);
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
   }
   body {
     margin: 0;
@@ -51,7 +48,7 @@
   /* margin:auto centres vertically when there is room and
      lets the page scroll normally (no clipping) when there isn't */
   /* Edge strips: iOS Safari tints its status bar and toolbar from fixed
-     elements touching the top/bottom of the screen. Colours match the gradient ends. */
+     elements touching the top/bottom of the screen. Same solid orange as the page. */
   .edge {
     position: fixed;
     left: 0;
@@ -67,7 +64,7 @@
   .edge-bottom {
     bottom: 0;
     height: calc(env(safe-area-inset-bottom, 0px) + 4px);
-    background: #f6d3e3;
+    background: #fd9577;
   }
   .page {
     width: 100%;
