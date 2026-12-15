@@ -25,7 +25,7 @@
     -webkit-tap-highlight-color: transparent;
     min-height: 100%;
     color-scheme: light;
-    background-color: #f8c3d0;
+    background-color: #fd9577;
     background-image: linear-gradient(180deg, #fd9577 0%, #fba69a 35%, #f8c3d0 70%, #f6d3e3 100%);
     background-repeat: no-repeat;
     background-size: 100% 100%;
@@ -50,6 +50,25 @@
 
   /* margin:auto centres vertically when there is room and
      lets the page scroll normally (no clipping) when there isn't */
+  /* Edge strips: iOS Safari tints its status bar and toolbar from fixed
+     elements touching the top/bottom of the screen. Colours match the gradient ends. */
+  .edge {
+    position: fixed;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .edge-top {
+    top: 0;
+    height: calc(env(safe-area-inset-top, 0px) + 4px);
+    background: #fd9577;
+  }
+  .edge-bottom {
+    bottom: 0;
+    height: calc(env(safe-area-inset-bottom, 0px) + 4px);
+    background: #f6d3e3;
+  }
   .page {
     width: 100%;
     max-width: 520px;
@@ -232,6 +251,8 @@
 </style>
 </head>
 <body>
+<div class="edge edge-top" aria-hidden="true"></div>
+<div class="edge edge-bottom" aria-hidden="true"></div>
 
 <main class="page">
 <img class="logo" src="logo.png" alt="Company name" onerror="this.style.display='none'">
