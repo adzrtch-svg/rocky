@@ -14,9 +14,9 @@
     --card-pad-x: clamp(16px, 5.5vw, 28px);
     --radius-card: clamp(24px, 7vw, 32px);
     --radius-field: 14px;
-    --fs-title: clamp(26px, 7.5vw, 34px);
-    --fs-label: clamp(16px, 4.4vw, 19px);
-    --fs-btn: clamp(19px, 5vw, 21px);
+    --fs-title: clamp(22px, 6vw, 26px);
+    --fs-label: 14px;
+    --fs-btn: 16px;
   }
   *, *::before, *::after { box-sizing: border-box; }
   html {
@@ -58,8 +58,8 @@
     display: block;
     width: auto;
     height: auto;
-    max-width: min(60%, 220px);
-    max-height: min(80%, 320px);
+    max-width: min(70%, 260px);
+    max-height: clamp(52px, 14vw, 84px);
     margin: 0 auto clamp(16px, 4vw, 24px);
     object-fit: contain;
   }
@@ -79,16 +79,16 @@
     margin: 0 0 clamp(8px, 2vw, 14px);
     text-align: center;
     font-size: var(--fs-title);
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font-weight: 700;
+    letter-spacing: -0.01em;
     line-height: 1.15;
   }
 
   label {
     display: block;
-    margin: clamp(12px, 3.2vw, 16px) 0 8px;
+    margin: 16px 0 6px;
     font-size: var(--fs-label);
-    font-weight: 800;
+    font-weight: 600;
     line-height: 1.2;
   }
 
@@ -99,11 +99,11 @@
     display: block;
     width: 100%;
     min-width: 0;
-    height: 52px;
-    padding: 0 clamp(14px, 4.5vw, 22px);
+    height: 48px;
+    padding: 0 16px;
     font-family: inherit;
     font-size: 16px; /* 16px stops iOS Safari zooming on focus */
-    font-weight: 500;
+    font-weight: 400;
     color: #000;
     background: rgba(255, 255, 255, 0.75);
     border: 1.5px solid #d4d4d4;
@@ -120,20 +120,20 @@
   .money { position: relative; }
   .money span {
     position: absolute;
-    left: clamp(14px, 4.5vw, 22px);
+    left: 16px;
     top: 50%;
     transform: translateY(-50%);
-    font-size: 18px;
-    font-weight: 700;
+    font-size: 16px;
+    font-weight: 500;
     pointer-events: none;
   }
-  .money input { padding-left: clamp(40px, 11vw, 54px); }
+  .money input { padding-left: 36px; }
 
   .error {
     min-height: 20px;
     margin: 14px 0 0;
-    font-size: 14px;
-    font-weight: 600;
+    font-size: 13px;
+    font-weight: 500;
     line-height: 1.35;
     color: #d93025;
     text-align: center;
@@ -143,11 +143,11 @@
   button {
     display: block;
     width: 100%;
-    height: clamp(56px, 15vw, 62px);
+    height: 50px;
     margin-top: 6px;
     font-family: inherit;
     font-size: var(--fs-btn);
-    font-weight: 800;
+    font-weight: 600;
     color: #fff;
     background: #000;
     border: 0;
@@ -168,10 +168,10 @@
     text-align: center;
   }
   .success .tick {
-    width: clamp(60px, 17vw, 72px);
-    height: clamp(60px, 17vw, 72px);
+    width: 56px;
+    height: 56px;
     margin: 0 auto 12px;
-    border-radius: 18px;
+    border-radius: 14px;
     background: linear-gradient(160deg, #0f9d3f, #046b2a);
     display: flex;
     align-items: center;
@@ -181,15 +181,15 @@
   .success .tick svg { width: 55%; height: 55%; }
   .success h2 {
     margin: 0;
-    font-size: clamp(19px, 5.6vw, 25px);
-    font-weight: 800;
-    letter-spacing: -0.3px;
+    font-size: clamp(17px, 4.6vw, 20px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
     line-height: 1.25;
   }
   .success p {
     margin: 6px 0 0;
-    font-size: clamp(18px, 5.2vw, 23px);
-    font-weight: 500;
+    font-size: clamp(15px, 4vw, 17px);
+    font-weight: 400;
     line-height: 1.3;
   }
 
@@ -207,10 +207,10 @@
     body { padding-top: 12px; padding-bottom: 12px; }
     .card { padding-top: 14px; padding-bottom: 16px; }
     h1 { margin-bottom: 4px; }
-    .logo { max-height: 32px; margin-bottom: 10px; }
+    .logo { max-height: 40px; margin-bottom: 10px; }
     label { margin: 8px 0 5px; }
-    input { height: 46px; }
-    button { height: 50px; }
+    input { height: 42px; }
+    button { height: 44px; }
     .error { margin-top: 8px; }
   }
 
@@ -218,7 +218,7 @@
   @media (min-width: 768px) {
     .card, .success { max-width: 520px; }
     .card { padding-top: 26px; padding-bottom: 34px; }
-    input { font-size: 17px; }
+    input { font-size: 16px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
